@@ -1407,8 +1407,9 @@ footer .social-links {
   .apply-dialog::backdrop { background: rgba(10, 10, 12, .85); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* Organizations: the iPad Range line screen in a simple device frame. */
+/* Organizations: iPad console screens in a simple device frame. */
 .org-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.org-hero h1 { font-size: clamp(2.75rem, 6vw, 5.5rem); }
 .org-ipad {
   width: min(100%, 40rem);
   padding: .625rem;
@@ -1430,3 +1431,15 @@ footer .social-links {
 .org-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 56.25em) { .org-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40em) { .org-steps { grid-template-columns: minmax(0, 1fr); } }
+
+.org-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 6rem var(--side-pad) 0;
+}
+.org-gallery figure { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+.org-gallery .org-ipad { width: 100%; }
+.org-gallery figcaption { font: 400 .9375rem/1.5 'Geist', sans-serif; color: var(--mute); }
+.org-gallery .sample-note { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 56.25em) { .org-gallery { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; } }
