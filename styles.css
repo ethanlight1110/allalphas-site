@@ -1187,3 +1187,290 @@ footer .social-links {
 /* Keyboard users can jump past the nav; it appears only when focused. */
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: #fff; color: #111; font-weight: 600; }
 .skip-link:focus { top: 12px; }
+
+/* ---------- Creators page ---------- */
+
+.clip-mock { display: flex; justify-content: center; }
+
+.creator-shot {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+.step-num { font: 500 .75rem 'Geist Mono', 'Geist', monospace; color: var(--good); letter-spacing: .1em; }
+.creator-rules { margin-top: 1.25rem; max-width: 46rem; line-height: 1.6; }
+.feat-card li a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 56.25em) {
+  .clip-mock { margin-top: 1.5rem; }
+}
+
+@media (max-width: 40em) {
+  .help-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Creators: depth + the app's dot grid with a green wave (DotWave / GridBackdrop). */
+.creators-main { position: relative; isolation: isolate; }
+.creators-main > section { position: relative; z-index: 1; }
+
+.creator-backdrop {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(140vh, 75rem);
+  z-index: 0;
+  pointer-events: none;
+  /* fades out toward the content further down */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  background:
+    radial-gradient(60rem 36rem at 12% 8%, rgba(63, 193, 104, .14), transparent 70%),
+    radial-gradient(circle at 12px 12px, rgba(236, 236, 238, .09) 1.1px, transparent 1.6px) 0 0 / 24px 24px;
+}
+
+/* The wave: the same dots in green, shown through one broad diagonal band that rolls top left to bottom right. */
+.creator-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 12px 12px, rgba(63, 193, 104, .55) 1.2px, transparent 1.8px) 0 0 / 24px 24px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 38%, #000 50%, transparent 62%);
+  mask-image: linear-gradient(135deg, transparent 38%, #000 50%, transparent 62%);
+  -webkit-mask-size: 300% 300%;
+  mask-size: 300% 300%;
+  -webkit-mask-position: 100% 100%;
+  mask-position: 100% 100%;
+  opacity: .5;
+  animation: creator-wave 9s cubic-bezier(.45, 0, .25, 1) infinite;
+}
+
+@keyframes creator-wave {
+  0%   { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; }
+  55%  { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  100% { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
+/* Cards are a material over the grid: translucent, blurred, light catching the top edge, a soft shadow below. */
+.creators-main .feat-card,
+.creators-main .help-card,
+.creators-main .email-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, 0) 42%),
+    rgba(31, 31, 34, .72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    inset 0 0 0 1px rgba(255, 255, 255, .03),
+    0 1px 2px rgba(0, 0, 0, .35),
+    0 22px 44px -24px rgba(0, 0, 0, .7);
+}
+
+/* Requirements first, with the app's faint green wash. */
+.creators-main .creator-who {
+  background:
+    linear-gradient(180deg, rgba(63, 193, 104, .10), rgba(63, 193, 104, .02) 60%),
+    rgba(31, 31, 34, .72);
+  box-shadow:
+    inset 0 1px 0 rgba(63, 193, 104, .28),
+    inset 0 0 0 1px rgba(63, 193, 104, .10),
+    0 1px 2px rgba(0, 0, 0, .35),
+    0 22px 44px -24px rgba(0, 0, 0, .7);
+}
+
+/* The share image sits highest: lit edge, deep shadow, a little green spill on the grid. */
+.creators-main .creator-shot {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .08),
+    0 2px 4px rgba(0, 0, 0, .3),
+    0 40px 90px -30px rgba(0, 0, 0, .8),
+    0 0 120px -40px rgba(63, 193, 104, .35);
+}
+
+.creators-main .step-num {
+  align-self: flex-start;
+  padding: .1875rem .5rem;
+  border-radius: 999px;
+  background: rgba(63, 193, 104, .12);
+}
+
+.creators-main .feat-hero h1 { letter-spacing: -.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-backdrop::after { animation: none; opacity: 0; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .creators-main .feat-card,
+  .creators-main .help-card,
+  .creators-main .email-card { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .creator-backdrop { display: none; }
+  .creators-main .feat-card,
+  .creators-main .help-card,
+  .creators-main .email-card { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px var(--mute); }
+}
+
+/* ---------- Creators: Apply pop-up ---------- */
+
+.apply-lead { display: block; margin-top: .375rem; font: 600 clamp(1.5rem, 4vw, 2.25rem)/1.1 'Barlow Condensed', sans-serif; }
+
+.apply-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 40%),
+    #1f1f22;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .08),
+    0 0 0 1px rgba(255, 255, 255, .06),
+    0 40px 100px -20px rgba(0, 0, 0, .8);
+  overflow: auto;
+}
+
+.apply-dialog[open] { animation: apply-in 280ms cubic-bezier(.2, .9, .3, 1); }
+
+.apply-dialog::backdrop {
+  background: rgba(10, 10, 12, .6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes apply-in {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.apply-form, .apply-done { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; }
+.apply-form[hidden], .apply-done[hidden] { display: none; }
+.apply-head { display: flex; align-items: center; justify-content: space-between; }
+.apply-dialog h2 { margin: 0; font: 600 2.25rem/1 'Barlow Condensed', sans-serif; letter-spacing: -.01em; }
+.apply-note, .apply-done p { margin: 0; font: 400 .9375rem/1.5 'Geist', sans-serif; color: var(--mute); }
+.apply-done strong { color: var(--ink); font-weight: 600; }
+
+.apply-close {
+  width: 44px; height: 44px; margin: -8px -8px 0 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: var(--mute); font-size: 1rem; cursor: pointer;
+}
+.apply-close:hover { color: var(--ink); }
+.apply-close:active { transform: scale(.94); }
+
+.apply-field { display: flex; flex-direction: column; gap: .375rem; font: 500 .8125rem 'Geist', sans-serif; color: var(--mute); }
+
+.apply-field input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 .875rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #161618;
+  color: var(--ink);
+  font: 400 1rem 'Geist', sans-serif; /* 16px keeps iOS Safari from zooming in */
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.apply-field input::placeholder { color: var(--faint); }
+.apply-field input:focus { outline: none; border-color: var(--good); box-shadow: 0 0 0 3px rgba(63, 193, 104, .2); }
+.apply-field input[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 3px rgba(255, 111, 107, .18); }
+
+/* The @ sits inside the Instagram field. */
+.apply-at { position: relative; display: block; }
+.apply-at::before { content: "@"; position: absolute; left: .875rem; top: 50%; transform: translateY(-50%); color: var(--faint); font: 400 1rem 'Geist', sans-serif; pointer-events: none; }
+.apply-at input { padding-left: 1.875rem; }
+
+.apply-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.apply-status { margin: 0; min-height: 1.25rem; font: 500 .875rem/1.4 'Geist', sans-serif; color: var(--mute); }
+.apply-status:empty { min-height: 0; }
+.apply-status.bad { color: var(--bad); }
+
+.apply-submit { justify-content: center; border: 0; cursor: pointer; width: 100%; }
+.apply-submit:disabled { opacity: .6; cursor: default; }
+.apply-done .pill { justify-content: center; border: 0; cursor: pointer; align-self: stretch; }
+
+.apply-fine { margin: 0; font: 400 .75rem/1.5 'Geist', sans-serif; color: var(--faint); }
+.apply-fine a { color: var(--mute); text-decoration: underline; text-underline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .apply-dialog[open] { animation: apply-fade 160ms ease; }
+}
+@keyframes apply-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-transparency: reduce) {
+  .apply-dialog::backdrop { background: rgba(10, 10, 12, .85); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Organizations: iPad console screens in a simple device frame. */
+.org-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.org-hero h1 { font-size: clamp(2.75rem, 6vw, 5.5rem); }
+.org-ipad {
+  width: min(100%, 40rem);
+  padding: .625rem;
+  border-radius: 28px;
+  background: #0c0c0d;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .08),
+    0 2px 4px rgba(0, 0, 0, .3),
+    0 40px 90px -30px rgba(0, 0, 0, .8),
+    0 0 140px -40px rgba(63, 193, 104, .35);
+}
+.org-ipad img { display: block; width: 100%; height: auto; border-radius: 18px; }
+@media (max-width: 56.25em) {
+  .org-hero { grid-template-columns: minmax(0, 1fr); }
+  .org-ipad { padding: .375rem; border-radius: 18px; }
+  .org-ipad img { border-radius: 12px; }
+}
+.org-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 56.25em) { .org-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40em) { .org-steps { grid-template-columns: minmax(0, 1fr); } }
+
+.org-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 6rem var(--side-pad) 0;
+}
+.org-gallery figure { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+.org-gallery .org-ipad { width: 100%; }
+.org-gallery figcaption { font: 400 .9375rem/1.5 'Geist', sans-serif; color: var(--mute); }
+.org-gallery .sample-note { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 56.25em) { .org-gallery { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; } }
+/* One wide screen on top, two below. */
+.org-gallery .org-wide { grid-column: 1 / -1; }
+
+/* .email-card a sets large text for the address; keep a button in the card a button. */
+.email-card a.download-btn {
+  display: inline-flex;
+  margin-top: 0;
+  font: 600 1.0625rem/1 'Geist', sans-serif;
+}
+
+/* The menu button takes over before the links get squeezed (small tablets, phones on their side). */
+.nav-wordmark, .nav-links { white-space: nowrap; }
+@media (max-width: 56.25em) {
+  .nav-links a.nav-link { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .nav.menu-open .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.5rem var(--side-pad) 1rem;
+    gap: 0;
+    z-index: 20;
+  }
+  .nav.menu-open .nav-links a.nav-link { display: block; padding: 0.875rem 0; width: 100%; }
+  .nav.menu-open .nav-links .pill { margin-top: 0.75rem; }
+}
