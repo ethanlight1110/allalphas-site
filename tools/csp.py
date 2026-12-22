@@ -53,7 +53,7 @@ def main():
         html = page.read_text()
         body = META_RE.sub('', html)
         tag = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % policy(
-            body, connect_supabase=SUPABASE in body or rel == 'd/index.html')
+            body, connect_supabase=SUPABASE in body or rel in ('d/index.html', 'creators/index.html'))
         new = body.replace('<meta charset="UTF-8">\n', '<meta charset="UTF-8">\n' + tag, 1)
         if new == body:
             sys.exit(rel + ': no <meta charset="UTF-8"> line to put the policy after')
