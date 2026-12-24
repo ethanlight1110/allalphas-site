@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/9OlX+zkD22YCrspq30CoqWCmmkGF4t2o6hszdd3/6A='; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://angejsoovsozmifusyok.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/9OlX+zkD22YCrspq30CoqWCmmkGF4t2o6hszdd3/6A='; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#161618">
 <meta name="color-scheme" content="dark">
@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://allalphas.com/creators/">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/styles.css?v=22">
+<link rel="stylesheet" href="/styles.css?v=23">
 <script>
   // Scroll animations are an enhancement: skip them for people who ask for reduced motion.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');
@@ -38,136 +38,61 @@
   <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">&#9776;</button>
 </nav>
 
-<main id="main" class="page-main creators-main">
+<main id="main" class="page-main creators-main org-main">
 <div class="creator-backdrop" aria-hidden="true"></div>
-<section class="feat-hero">
-  <div class="feat-hero-copy">
-    <span class="eyebrow">CREATOR PROGRAM</span>
-    <h1>SHOOT IT.<br>CLIP IT.<br>POST IT.</h1>
-    <p>Post your training made with All Alphas. We'll give you All Alphas Pro free and a direct line for your suggestions.</p>
-    <a class="pill download-btn" href="#apply" data-apply>Apply now</a>
-  </div>
-  <div class="clip-mock">
-    <img class="creator-shot" src="/assets/creator-share.jpg" width="800" height="1000" alt="A shooter's post made with All Alphas: a photo of a target at an outdoor range with the 50-Round Pistol COF drill card, its diagram and a QR code to get the drill, plus the run's results: hit factor 3.60, time 43.28, 156 points, 21 A, 22 C, 5 D, 2 misses, and the All Alphas name and @allalphas.app handle.">
-  </div>
-</section>
-
-<section class="feat-grid">
-  <article class="feat-card creator-who">
-    <div class="feat-head"><h2>WHO IT'S FOR</h2><span class="feat-tag">REQUIREMENTS</span></div>
-    <ul>
-      <li>Competitive shooters, coaches, instructors and range channels who post their training</li>
-      <li>At least 500 followers on Instagram, TikTok, YouTube or another platform</li>
-      <li>18 or older, with an iPhone</li>
-    </ul>
-  </article>
-  <article class="feat-card">
-    <div class="feat-head"><h2>ALL ALPHAS PRO</h2><span class="feat-tag">FREE</span></div>
-    <ul>
-      <li>Pro on your account for as long as you're in the program</li>
-      <li>Cloud sync, Coach, full analytics, PDF reports, app icons and accent colors</li>
-      <li>No limits on drills, guns or templates</li>
-    </ul>
-  </article>
-  <article class="feat-card">
-    <div class="feat-head"><h2>CLIPS THAT POST</h2></div>
-    <ul>
-      <li>Results panel on your run video: drill, time, hit factor and hit zones</li>
-      <li>Live shot times synced to the gunshots in your video's sound (SG Timer runs)</li>
-      <li>Shown only in the last seconds, in the corners, so the shooter stays in frame</li>
-      <li>Full-quality export to Instagram, TikTok, YouTube or Photos</li>
-    </ul>
-  </article>
-  <article class="feat-card">
-    <div class="feat-head"><h2>EARLY ACCESS</h2></div>
-    <ul>
-      <li>New features in TestFlight before they reach the App Store</li>
-      <li>Tell us what to build next and talk to the developer directly</li>
-    </ul>
-  </article>
-  <article class="feat-card">
-    <div class="feat-head"><h2>GET FEATURED</h2></div>
-    <ul>
-      <li>We share creators' clips on <a href="https://instagram.com/allalphas.app" target="_blank" rel="noopener">@allalphas.app</a> (with your OK)</li>
-      <li>Coaches and instructors: your drills can be considered for the built-in library, credited to you</li>
-    </ul>
-  </article>
-</section>
-
-<section class="section" id="how">
-  <div class="section-label">
-    <span class="eyebrow">HOW IT WORKS</span>
-    <h2>THREE<br>STEPS.</h2>
-  </div>
-  <div>
-  <div class="help-grid">
-    <div class="help-card">
-      <span class="step-num">01</span>
-      <span class="title">APPLY</span>
-      <span class="body">Tap Apply now and send your email, Instagram username and follower count (500 or more).</span>
-    </div>
-    <div class="help-card">
-      <span class="step-num">02</span>
-      <span class="title">POST</span>
-      <span class="body">Post a run clip or image made with All Alphas and tag @allalphas.app.</span>
-    </div>
-    <div class="help-card">
-      <span class="step-num">03</span>
-      <span class="title">GET PRO FREE</span>
-      <span class="body">Once we see your post, we turn on Pro for your All Alphas account and give you a direct line for suggestions.</span>
-    </div>
-  </div>
-  <p class="support-foot creator-rules">Creators follow the <a href="/community/">Community Guidelines</a> and the safety rules on the <a href="/#safety">Safety</a> page: safe gun handling, a safe and legal range and backstop, nothing for sale. If you get Pro or anything else from us, say so in your posts (for example #ad or a paid-partnership label), as the FTC requires. We can end the program for anyone, at any time.</p>
+<section class="org-lead">
+  <span class="eyebrow">CREATOR PROGRAM</span>
+  <h1>SHOOT IT. CLIP IT.<br>POST IT.</h1>
+  <p>Post your training. Get All Alphas Pro free.</p>
+  <a class="pill download-btn" href="mailto:support@allalphas.com?subject=Creator%20Program%20application&amp;body=Hi%20All%20Alphas%2C%0D%0A%0D%0AI%27d%20like%20to%20join%20the%20Creator%20Program.%0D%0A%0D%0AInstagram%3A%20%40%0D%0AFollowers%3A%20%0D%0A%0D%0AI%27m%2018%20or%20older%20and%20I%20have%20an%20iPhone.">Email us to apply</a>
+  <div class="org-stage creator-film">
+    <video id="creator-film" src="/assets/creator-clip.mp4?v=2" poster="/assets/creator-clip.jpg?v=2" width="1440" height="1080" muted loop playsinline controls preload="metadata" aria-label="A Bill Drill at an outdoor range as an All Alphas clip, with live shot times and the result: a 13.82 hit factor in 2.17 seconds, a new personal best."></video>
+    <button class="film-toggle" id="film-toggle" type="button" aria-label="Play video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></svg></button>
   </div>
 </section>
 
-<section class="section" id="apply">
-  <div class="section-label">
-    <span class="eyebrow">APPLY</span>
-    <h2>READY TO<br>POST?</h2>
-  </div>
-  <div class="email-card">
+<section class="org-bento creator-bento" aria-label="What you get">
+  <article class="org-tile tile-5 creator-fit">
+    <h2>WHO IT’S FOR.</h2>
+    <p>Competitive shooters, coaches, instructors and ranges who post their training.</p>
+    <dl>
+      <div><dt>500+</dt><dd>followers on any platform</dd></div>
+      <div><dt>18+</dt><dd>years old</dd></div>
+      <div><dt>iPhone</dt><dd>with All Alphas</dd></div>
+    </dl>
+  </article>
+  <article class="org-tile tile-7">
+    <h2>PRO, ON US.</h2>
+    <p>Coach, full analytics and cloud sync, for as long as you’re in the program.</p>
+    <img class="tile-fill" src="/assets/creator-crop-pro.jpg?v=2" width="1320" height="940" loading="lazy" alt="Sample data. Analytics in All Alphas: hit factor up 12 percent, with a chart of every run.">
+  </article>
+  <article class="org-tile tile-12 creator-scan">
     <div>
-      <span class="label">EMAIL · INSTAGRAM · FOLLOWERS</span>
-      <span class="apply-lead">Takes a minute.</span>
+      <h2>THEY SCAN.<br>THEY SHOOT.</h2>
+      <p>Your post carries the drill, ready to run.</p>
     </div>
-    <a class="pill download-btn" href="#apply" data-apply>Apply now</a>
-  </div>
+    <img src="/assets/creator-crop-scan.jpg" width="540" height="460" loading="lazy" alt="A drill card on a photo with the 50-Round Pistol COF, its diagram and a QR code to get the drill.">
+  </article>
 </section>
+
+<section class="org-lead org-chapter org-words">
+  <h2>GET SEEN.<br>GET HEARD.</h2>
+  <p>We share creators’ clips on <a class="creator-link" href="https://instagram.com/allalphas.app" target="_blank" rel="noopener">@allalphas.app</a>, with your OK. You try new features early and help decide what’s next.</p>
+</section>
+
+<section class="org-lead org-chapter org-words" id="apply">
+  <h2>THREE STEPS<br>TO FREE PRO.</h2>
+  <ol class="org-steps org-steps-3">
+    <li><span class="step-num" aria-hidden="true">1</span><h3>APPLY</h3><p>Email us your Instagram and follower count.</p></li>
+    <li><span class="step-num" aria-hidden="true">2</span><h3>POST</h3><p>Share a clip or image made with All Alphas. Tag @allalphas.app.</p></li>
+    <li><span class="step-num" aria-hidden="true">3</span><h3>GET PRO</h3><p>We see your post and turn on Pro for your account.</p></li>
+  </ol>
+  <a class="pill download-btn" href="mailto:support@allalphas.com?subject=Creator%20Program%20application&amp;body=Hi%20All%20Alphas%2C%0D%0A%0D%0AI%27d%20like%20to%20join%20the%20Creator%20Program.%0D%0A%0D%0AInstagram%3A%20%40%0D%0AFollowers%3A%20%0D%0A%0D%0AI%27m%2018%20or%20older%20and%20I%20have%20an%20iPhone.">Email us to apply</a>
+  <p class="org-fine">Or write to <a class="creator-link" href="mailto:support@allalphas.com">support@allalphas.com</a>.</p>
+</section>
+
+<p class="org-fine org-notes">Creators follow the <a href="/community/">Community Guidelines</a> and the safety rules on the <a href="/#safety">Safety</a> page: safe gun handling, a safe and legal range and backstop, nothing for sale. If you get Pro or anything else from us, say so in your posts (for example #ad or a paid-partnership label), as the FTC requires. We can end the program for anyone, at any time.</p>
 </main>
-
-<dialog class="apply-dialog" id="apply-dialog" aria-labelledby="apply-title">
-  <form class="apply-form" id="apply-form" novalidate>
-    <div class="apply-head">
-      <h2 id="apply-title">APPLY</h2>
-      <button type="button" class="apply-close" id="apply-close" aria-label="Close">&#10005;</button>
-    </div>
-    <p class="apply-note">All Alphas Creator Program. All fields are required.</p>
-
-    <label class="apply-field">
-      <span>Email</span>
-      <input type="email" name="email" id="apply-email" autocomplete="email" inputmode="email" maxlength="254" required>
-    </label>
-    <label class="apply-field">
-      <span>Instagram username</span>
-      <span class="apply-at"><input type="text" name="instagram" id="apply-instagram" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="yourname" required></span>
-    </label>
-    <label class="apply-field">
-      <span>Followers</span>
-      <input type="text" name="followers" id="apply-followers" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="500 or more" required>
-    </label>
-    <label class="apply-trap" aria-hidden="true">Leave this empty <input type="text" name="website" id="apply-website" tabindex="-1" autocomplete="off"></label>
-
-    <p class="apply-status" id="apply-status" role="status" aria-live="polite"></p>
-    <button type="submit" class="pill download-btn apply-submit" id="apply-submit">Send application</button>
-    <p class="apply-fine">Your application is emailed to us; it isn’t saved on our servers. We use it only to review your application and reply. Questions: <a href="mailto:support@allalphas.com">support@allalphas.com</a></p>
-  </form>
-  <div class="apply-done" id="apply-done" hidden>
-    <h2>THANKS.</h2>
-    <p>We'll email you. Next step: post a run clip or image made with All Alphas and tag <strong>@allalphas.app</strong>. Once we see it, Pro is on us.</p>
-    <button type="button" class="pill download-btn" id="apply-done-close">Done</button>
-  </div>
-</dialog>
 
 <footer>
   <div class="brand">
@@ -192,6 +117,6 @@
 </footer>
 
 <script src="/app.js?v=10"></script>
-<script src="/creators/apply.js?v=2"></script>
+<script src="/creators/film.js?v=1"></script>
 </body>
 </html>
