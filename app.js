@@ -71,6 +71,8 @@
         ['.feat-hero-copy > *', 90],
         ['.feat-shots .phone', 160],
         ['.feat-card', 70],
+        ['.org-lead > :not(.org-stage)', 80],
+        ['.org-tile', 90],
         ['.feat-cta > *', 90],
         ['.faith > :not(.faith-body)', 110],
         ['.faith-body > *', 110],

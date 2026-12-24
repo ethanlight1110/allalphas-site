@@ -1407,44 +1407,143 @@ footer .social-links {
   .apply-dialog::backdrop { background: rgba(10, 10, 12, .85); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* Organizations: iPad console screens in a simple device frame. */
-.org-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
-.org-hero h1 { font-size: clamp(2.75rem, 6vw, 5.5rem); }
+/* Organizations: one idea per section, each led by a real iPad screen. */
+.org-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 5.5rem var(--side-pad) 0;
+}
+.org-chapter { padding-top: 10rem; }
+.org-lead h1, .org-lead h2, .org-tile h2 {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.org-lead h1 { margin-top: 1.25rem; font-size: clamp(3.25rem, 9vw, 7.5rem); line-height: .92; letter-spacing: -.025em; }
+.org-lead h2 { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: .95; letter-spacing: -.02em; }
+.org-lead > p:not(.org-fine) {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font: 400 clamp(1.125rem, 1.8vw, 1.375rem)/1.45 'Geist', sans-serif;
+  color: var(--mute);
+  text-wrap: balance;
+}
+.org-lead .pill { margin-top: 2rem; }
+
 .org-ipad {
-  width: min(100%, 40rem);
-  padding: .625rem;
-  border-radius: 28px;
+  width: 100%;
+  padding: .75rem;
+  border-radius: 32px;
   background: #0c0c0d;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, .10),
     inset 0 1px 0 rgba(255, 255, 255, .08),
-    0 2px 4px rgba(0, 0, 0, .3),
     0 40px 90px -30px rgba(0, 0, 0, .8),
-    0 0 140px -40px rgba(63, 193, 104, .35);
+    0 0 160px -40px rgba(63, 193, 104, .35);
 }
-.org-ipad img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.org-ipad img { display: block; width: 100%; height: auto; border-radius: 21px; }
+.org-stage { margin-top: 4rem; }
+
+.org-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.25rem;
+  padding: 10rem var(--side-pad) 0;
+}
+.org-tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 2.5rem 2.5rem 0;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.org-tile h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; letter-spacing: -.012em; }
+.org-tile p { margin: .75rem 0 2.25rem; font: 400 1.0625rem/1.5 'Geist', sans-serif; color: var(--mute); text-wrap: pretty; }
+/* The screen runs off the bottom of the tile, so it reads as part of something bigger. */
+.org-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 60px -20px rgba(0, 0, 0, .7);
+}
+.org-tile-tall img { flex: 1 0 24rem; height: 0; margin-top: 0; object-fit: cover; object-position: top; }
+.org-tile-wide { grid-column: 1 / -1; }
+
+/* The pilot, in order: numbers joined by one line, left to right (top to bottom on a phone). */
+.org-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  width: 100%;
+  margin: 4.5rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.org-steps li { position: relative; }
+.org-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  left: calc(50% + 2.25rem);
+  width: calc(100% - 2.5rem);
+  height: 1px;
+  background: rgba(255, 255, 255, .16);
+}
+.org-main .org-steps .step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(63, 193, 104, .14);
+  color: var(--good);
+  font: 600 1.375rem/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0;
+}
+.org-steps h3 { margin: 1.25rem 0 0; font: 600 1.75rem/1 'Barlow Condensed', sans-serif; letter-spacing: -.005em; }
+.org-steps p { max-width: 15rem; margin: .625rem auto 0; font: 400 1rem/1.5 'Geist', sans-serif; color: var(--mute); text-wrap: balance; }
 @media (max-width: 56.25em) {
-  .org-hero { grid-template-columns: minmax(0, 1fr); }
+  .org-steps { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 24rem; margin-top: 3rem; text-align: left; }
+  .org-steps li { padding: 0 0 2.25rem 4.25rem; }
+  .org-steps li:last-child { padding-bottom: .5rem; }
+  .org-main .org-steps .step-num { position: absolute; top: 0; left: 0; }
+  .org-steps li:not(:last-child)::after { top: 3.5rem; bottom: .5rem; left: 1.5rem; width: 1px; height: auto; }
+  .org-steps h3 { margin: 0; padding-top: .625rem; }
+  .org-steps p { max-width: none; margin-left: 0; text-wrap: pretty; }
+}
+
+.org-fine { margin: 1.25rem 0 0; font: 400 .875rem/1.6 'Geist', sans-serif; color: var(--mute); }
+.org-notes { max-width: 46rem; margin: 8rem auto 0; padding: 0 var(--side-pad); text-align: center; position: relative; z-index: 1; font-size: .8125rem; }
+
+@media (max-width: 56.25em) {
+  .org-lead { padding-top: 3.5rem; }
+  .org-chapter, .org-bento { padding-top: 6.5rem; }
+  .org-bento { grid-template-columns: minmax(0, 1fr); }
+  .org-tile { padding: 1.75rem 1.5rem 0; border-radius: 24px; }
   .org-ipad { padding: .375rem; border-radius: 18px; }
   .org-ipad img { border-radius: 12px; }
+  .org-stage { margin-top: 2.75rem; }
+  .org-notes { margin-top: 6rem; }
 }
-.org-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 56.25em) { .org-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 40em) { .org-steps { grid-template-columns: minmax(0, 1fr); } }
-
-.org-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
-  padding: 6rem var(--side-pad) 0;
+/* On a phone the table stays readable and runs off the right edge instead of shrinking. */
+@media (max-width: 40em) {
+  .org-tile-wide img { width: 34rem; max-width: none; border-radius: 18px 0 0 0; }
 }
-.org-gallery figure { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
-.org-gallery .org-ipad { width: 100%; }
-.org-gallery figcaption { font: 400 .9375rem/1.5 'Geist', sans-serif; color: var(--mute); }
-.org-gallery .sample-note { grid-column: 1 / -1; margin: 0; }
-@media (max-width: 56.25em) { .org-gallery { grid-template-columns: minmax(0, 1fr); padding-top: 4rem; } }
-/* One wide screen on top, two below. */
-.org-gallery .org-wide { grid-column: 1 / -1; }
+/* Screens settle into place as they scroll in. Only for people who allow motion (html.js). */
+@supports (animation-timeline: view()) {
+  .js .org-chapter .org-stage { animation: org-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+}
+@keyframes org-settle { from { transform: scale(.92); } to { transform: none; } }
 
 /* .email-card a sets large text for the address; keep a button in the card a button. */
 .email-card a.download-btn {
